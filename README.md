@@ -1,42 +1,43 @@
-# صالة رياضية كبيرة — موقع تجاري
+# Large Gym — scroll-film hero site
 
-موقع تعريفي للصالة الرياضية على شارع ترعة الجبل، حدائق القبة، القاهرة.
+A single pinned 900vh hero. Scrolling scrubs a 6-second camera film (decoded frame-exact in a worker), with hanging signs, a wall slogan, a glass zone card, three membership cards and two overview slides laid over it.
 
-- **الموقع:** https://abdulrahman-pro.github.io/gym/
-- **لوحة التحكم:** https://abdulrahman-pro.github.io/gym/admin.html (مش مربوطة من الموقع، والرمز الافتراضي `2026`)
+- **Live:** https://abdulrahman-pro.github.io/gym/
+- **Admin:** https://abdulrahman-pro.github.io/gym/admin.html (PIN `2026`, not linked, noindex)
 
-## مصادر البيانات
-
-| بيان | المصدر |
-| --- | --- |
-| الاسم، العنوان، الهاتف، رمز الموقع | خرائط جوجل (ديسمبر 2026) |
-| التقييم 4.0 وعدد المراجعات 75 وتوزيع النجوم | خرائط جوجل |
-| نص 3 مراجعات | خرائط جوجل — منقولة كما هي |
-| المواعيد | **غير متاحة** على جوجل — تحتاج تأكيد من صاحب المكان |
-| الخدمات والأسعار | **غير منشورة** على جوجل — قائمة نموذجية قابلة للتعديل |
-| صور المعرض | صور مؤقتة مرخّصة للاستخدام التجاري (Unsplash) — تُستبدل بصور المكان |
-
-## البنية
+## Files
 
 ```
-index.html            الصفحة الرئيسية (عربي RTL + إنجليزي)
-admin.html            لوحة التحكم (noindex)
-site.css   تنسيق الموقع
-admin.css  تنسيق اللوحة
-data.js     كل بيانات الموقع — المصدر الوحيد
-site.js     منطق الموقع
-admin.js    منطق اللوحة
-assets/img/           الصور (webp + og.jpg)
+index.html     the whole site: HTML, CSS, JS and both fonts inline (base64)
+data.js        every string and contact detail — the admin exports this file
+admin.html     dashboard shell
+admin.js       dashboard logic
+admin.css      dashboard styles
+plate.webp     poster frame, shown until the film decodes
+athletes.webp  2x2 athlete sheet for the membership cards
+film.mp4       1920x1080, 25 fps, 6.16 s, 154 frames — never re-encoded
 ```
 
-## التعديل والنشر
+## Facts on the page
 
-1. افتح `admin.html` وعدّل.
-2. اضغط «تنزيل data.js».
-3. ارفع الملف مكان `data.js` في الريبو.
-4. GitHub Pages بينشر التحديث تلقائيًا في أقل من دقيقة.
+| Item | Value | Source |
+| --- | --- | --- |
+| Name | صالة رياضية كبيرة / Large Gym (literal translation) | Google Maps listing |
+| Address | Teraat El Gabal St, Monshiyet El Sedr, Hadayek El Qobba, Cairo 4381774 | Google Maps |
+| Phone | +20 10 1406 6689 | Google Maps |
+| Rating | 4.0 from 75 reviews | Google Maps |
+| Hours, prices | **not published anywhere** — the site never states them; every CTA calls the gym | — |
 
-## ملاحظات
+The Google listing itself is named literally "صالة رياضية كبيرة" and is unclaimed. If the real trading name differs, change `brand.l1` / `brand.l2` in `data.js` (or in the admin).
 
-- التعديلات في اللوحة بتتحفظ في متصفح صاحب المكان فقط (localStorage) لحد ما يرفع `data.js` — الموقع ثابت بدون سيرفر.
-- رمز الدخول حماية بسيطة مش تشفير.
+## Editing
+
+1. Open `admin.html`, unlock with the PIN, edit, **Save**.
+2. **Download data.js**.
+3. Replace `data.js` in this repo (pencil icon → paste → commit).
+
+Edits save to the browser only until `data.js` is uploaded — GitHub Pages is static, there is no server to receive them.
+
+## Film decoding
+
+The worker demuxes the mp4 with mp4box.js (jsDelivr) and decodes every frame with WebCodecs `VideoDecoder` into JPEG blobs; the page keeps an LRU of 36 bitmaps and blends adjacent frames. If `VideoDecoder` is unavailable the poster stays up and nothing breaks.
