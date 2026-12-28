@@ -122,8 +122,12 @@
     return s;
   }
   function L(obj, base) {
-    var v = obj[base + (lang === "ar" ? "Ar" : "En")];
-    return v !== undefined && v !== null && v !== "" ? v : (obj[base + (lang === "ar" ? "En" : "Ar")] || "");
+    if (!obj) return "";
+    var a = base ? obj[base + "Ar"] : obj["ar"];
+    var b = base ? obj[base + "En"] : obj["en"];
+    var v = lang === "ar" ? a : b;
+    if (v === undefined || v === null || v === "") v = lang === "ar" ? b : a;
+    return v || "";
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -149,13 +153,8 @@
   /* ---------------- render ---------------- */
   function renderText() {
     $$("[data-t]").forEach(function (el) {
-      var key = el.getAttribute("data-t");
-      var txt = t(key, { n: D.reviews.count, r: D.reviews.rating.toFixed(1) });
-      if (txt.indexOf("{") === -1) el.textContent = txt;
+      el.textContent = t(el.getAttribute("data-t"), { n: D.reviews.count, r: D.reviews.rating.toFixed(1) });
     });
-    // templated ones
-    var badge = $(".hero-badge [data-t='hero.badge']");
-    if (badge) badge.innerHTML = t("hero.badge", { n: D.reviews.count });
     $$("[data-b]").forEach(function (el) {
       var k = el.getAttribute("data-b");
       if (k === "name") el.textContent = lang === "ar" ? D.brand.nameAr : D.brand.nameEn;
@@ -223,13 +222,13 @@
   }
 
   function renderReviews() {
-    $("#revScore").textContent = D.reviews.rating.toFixed(1);
-    $("#revStars").textContent = stars(D.reviews.rating);
-    $("#revCount").textContent = D.reviews.count;
-    $("#statRating").textContent = D.reviews.rating.toFixed(1);
-    $("#statReviews").textContent = D.reviews.count;
-    $("#ratingChip").textContent = D.reviews.rating.toFixed(1);
-    $("#reviewChip").textContent = D.reviews.count;
+    var rs = $("#revScore"); if (rs) rs.textContent = D.reviews.rating.toFixed(1);
+    var rst = $("#revStars"); if (rst) rst.textContent = stars(D.reviews.rating);
+    var rcn = $("#revCount"); if (rcn) rcn.textContent = D.reviews.count;
+    var sr = $("#statRating"); if (sr) sr.textContent = D.reviews.rating.toFixed(1);
+    var sv = $("#statReviews"); if (sv) sv.textContent = D.reviews.count;
+    var rc = $("#ratingChip"); if (rc) rc.textContent = D.reviews.rating.toFixed(1);
+    var vc = $("#reviewChip"); if (vc) vc.textContent = D.reviews.count;
 
     var total = 0;
     Object.keys(D.reviews.distribution).forEach(function (k) { total += D.reviews.distribution[k]; });
