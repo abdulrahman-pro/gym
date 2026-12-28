@@ -515,9 +515,10 @@ img,canvas{display:block}
 
     /* plans fan */
     var pOut = easeIn(lin(T, 7.35, 7.95));
-    var pw = tight ? 440 : 692;
+    var pw = tight ? 310 : 692;
     var pfit = Math.min(1, (VW - 100) / pw);
-    plans.style.transform = "translate(" + (fx(250, pw * pfit, 20) - pOut * 40) + "px," +
+    var pxc = tight ? Math.round((1600 - pw) / 2) : 250;
+    plans.style.transform = "translate(" + (fx(pxc, pw * pfit, 20) - pOut * 40) + "px," +
       (250 + pOut * 60 + (1 - pfit) * 120) + "px) scale(" + (pfit * (1 - pOut * .45)) + ")";
     var pVis = easeOut(lin(T, 6.15, 6.45)) * (1 - lin(T, 7.6, 7.95));
     plans.style.opacity = pVis;
