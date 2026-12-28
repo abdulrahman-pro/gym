@@ -14,7 +14,7 @@ window.GYM_DATA = {
 
   brand: {
     nameAr: "صالة رياضية كبيرة",
-    nameEn: "The Big Gym",
+    nameEn: "Large Gym",
     kickerAr: "حدائق القبة · القاهرة",
     kickerEn: "Hadayek El Qobba · Cairo",
     logoLatin: "GYM",
@@ -32,7 +32,7 @@ window.GYM_DATA = {
     phoneDisplayEn: "+20 10 1406 6689",
     whatsapp: "201014066689",
     whatsappMsgAr: "أهلاً، عايز أعرف تفاصيل الاشتراك في صالة رياضية كبيرة — حدائق القبة.",
-    whatsappMsgEn: "Hi, I'd like details about membership at The Big Gym, Hadayek El Qobba.",
+    whatsappMsgEn: "Hi, I'd like details about membership at the gym on Teraat El Gabal St, Hadayek El Qobba.",
     addressAr: "شارع ترعة الجبل، منشية الصدر، حدائق القبة، محافظة القاهرة 4381774، مصر",
     addressEn: "Teraat El Gabal St, Monshiyet El Sedr, Hadayek El Qobba, Cairo Governorate 4381774, Egypt",
     addressShortAr: "شارع ترعة الجبل، حدائق القبة",
@@ -144,9 +144,9 @@ window.GYM_DATA = {
 
   seo: {
     titleAr: "صالة رياضية كبيرة | جيم في حدائق القبة، القاهرة",
-    titleEn: "The Big Gym | Gym in Hadayek El Qobba, Cairo",
+    titleEn: "Large Gym | Gym on Teraat El Gabal St, Hadayek El Qobba, Cairo",
     descAr: "صالة رياضية كبيرة في شارع ترعة الجبل، حدائق القبة، القاهرة. أجهزة متكاملة، كارديو، أوزان حرة، تدريب فردي واشتراكات. تقييم 4.0 من 75 مراجعة على جوجل. اتصل 010 1406 6689.",
-    descEn: "The Big Gym on Teraat El Gabal St, Hadayek El Qobba, Cairo. Full equipment floor, cardio, free weights, personal training and memberships. Rated 4.0 from 75 Google reviews. Call 010 1406 6689.",
+    descEn: "A large gym on Teraat El Gabal St, Hadayek El Qobba, Cairo. Full equipment floor, cardio, free weights, personal training and memberships. Rated 4.0 from 75 Google reviews. Call 010 1406 6689.",
     siteUrl: "https://abdulrahman-pro.github.io/gym/"
   }
 };
