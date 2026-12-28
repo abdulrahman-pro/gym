@@ -359,7 +359,7 @@ img,canvas{display:block}
   var scene = $("#scene"), plate = $("#plate"), film = $("#film"), canvas = film, ctx = canvas.getContext("2d");
   var signA = $("#signA"), signB = $("#signB"), wall = $("#wall"), zone = $("#zone"),
       plans = $("#plans"), planCards = document.querySelectorAll("#plans .plan"),
-      s1 = $("#s1"), s2 = $("#s2"), arrows = $("#arrows"), dots = $("#dots"),
+      s1 = $("#s1"), s2 = $("#s2"), arrows = $("#arrows"), dots = $("#dots"), heroEl = $("#hero"),
       dotEls = document.querySelectorAll("#dots i");
 
   var S = 1, VW = 1600, VX0 = 0, narrow = false, tight = false;
@@ -540,6 +540,13 @@ img,canvas{display:block}
     arrows.style.opacity = lin(T, 8.75, 9.0);
     dots.style.opacity = oIn;
     for (var j = 0; j < dotEls.length; j++) dotEls[j].className = (j === (sm >= .5 ? 1 : 0)) ? "on" : "";
+
+    /* hero headline leaves as the film takes over */
+    if (heroEl) {
+      var ho = 1 - lin(T, .05, .22);
+      heroEl.style.opacity = ho;
+      heroEl.style.visibility = ho < .01 ? "hidden" : "visible";
+    }
 
     /* film draw */
     if (ready) {
