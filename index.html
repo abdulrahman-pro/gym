@@ -415,7 +415,7 @@ img,canvas{display:block}
 
   function startFilm() {
     if (!window.VideoDecoder || !window.Worker) return;
-    var src = D.film || "film.mp4";
+    var src = new URL(D.film || "film.mp4", location.href).href;
     var workerCode = [
       "importScripts('https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js');",
       "var out=null,cv=null,cfg=null,n=0,sent=0,fps=25;",
@@ -444,7 +444,7 @@ img,canvas{display:block}
     w.onmessage = function (e) {
       var d = e.data;
       if (d.meta) { FPS = d.fps || 25; TOTAL = d.n || 154; return; }
-      if (d.error) { console.warn("film:", d.error); return; }
+      if (d.error) { console.warn("film decode:", d.error); return; }
       if (d.blob) { blobs[d.i] = d.blob; if (!ready) { ready = true; canvas.classList.add("on"); } }
     };
   }
