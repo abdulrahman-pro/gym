@@ -447,6 +447,8 @@ img,canvas{display:block}
       if (d.error) { console.warn("film decode:", d.error); return; }
       if (d.blob) { blobs[d.i] = d.blob; if (!ready) { ready = true; canvas.classList.add("on"); } }
     };
+    w.onerror = function (e) { console.warn("film worker:", e.message); };
+    w.postMessage({ url: src });
   }
   startFilm();
   film.addEventListener("transitionend", function () { if (ready) plate.style.visibility = "hidden"; });
