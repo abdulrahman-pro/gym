@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>لوحة التحكم — صالة رياضية كبيرة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5c1a'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <form id="gateForm" autocomplete="off">
+    <h1>لوحة التحكم</h1>
+    <p>ادخل رمز الدخول عشان تعدّل بيانات الموقع.</p>
+    <input id="pin" type="password" inputmode="numeric" placeholder="••••" maxlength="12" aria-label="رمز الدخول">
+    <div class="err" id="pinErr"></div>
+    <button class="btn btn--primary" type="submit">دخول</button>
+    <p style="font-size:.72rem;opacity:.7">الرمز الافتراضي 2026 — غيّره من تبويب «نشر».</p>
+  </form>
+</div>
+
+<div class="shell" id="shell" style="display:none">
+  <aside class="side">
+    <div class="brand">
+      <span class="mark">G</span>
+      <div><b>لوحة التحكم</b><span>صالة رياضية كبيرة</span></div>
+    </div>
+    <nav id="tabs"></nav>
+    <div class="foot">
+      <span id="saveState">كل التعديلات محفوظة محليًا</span>
+      <a href="index.html" target="_blank">↗ افتح الموقع</a>
+      <a href="#" id="logout">خروج</a>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <h1 id="paneTitle">عام</h1>
+      <div class="actions">
+        <button class="btn" id="btnReset">إرجاع للبيانات الأصلية</button>
+        <button class="btn" id="btnExport">تنزيل data.js</button>
+        <button class="btn btn--primary" id="btnSave">حفظ</button>
+      </div>
+    </div>
+    <div id="panes"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="filePicker" accept="image/*" style="display:none" multiple>
+
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
