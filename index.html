@@ -547,13 +547,13 @@ img,canvas{display:block}
       var x = ft * FPS, i0 = Math.floor(x), alpha = x - i0;
       var key = i0 + ":" + alpha.toFixed(3);
       if (key !== lastT) {
-        lastT = key;
         var b0 = bitmapFor(i0) || bitmapFor(i0 - 1) || bitmapFor(i0 + 1);
         var b1 = bitmapFor(i0 + 1);
         if (b0) {
           ctx.globalAlpha = 1;
           ctx.drawImage(b0, 0, 0, 1280, 720);
           if (b1 && alpha > .01) { ctx.globalAlpha = alpha; ctx.drawImage(b1, 0, 0, 1280, 720); ctx.globalAlpha = 1; }
+          lastT = key;
         }
       }
       /* prefetch around the playhead */
