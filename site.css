@@ -113,7 +113,7 @@ html[dir="ltr"] .btn:hover svg{transform:translateX(3px)}
 .drawer .btn{margin-top:24px}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding-block:120px 0}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding-block:120px 0}
 .hero-media{position:absolute;inset:0;z-index:0}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 45%;transform:scale(1.06);will-change:transform}
 .hero-media::after{
@@ -122,7 +122,7 @@ html[dir="ltr"] .btn:hover svg{transform:translateX(3px)}
     linear-gradient(to top,rgba(10,10,12,.98) 4%,rgba(10,10,12,.55) 42%,rgba(10,10,12,.35) 70%,rgba(10,10,12,.72) 100%),
     radial-gradient(120% 80% at 80% 10%,rgba(255,92,26,.22),transparent 60%);
 }
-.hero-in{position:relative;z-index:2;width:100%;padding-block-end:clamp(28px,5vw,56px)}
+.hero-in{position:relative;z-index:2;width:auto;padding-block-end:clamp(28px,5vw,56px)}
 .hero-badge{
   display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:100px;
   background:rgba(255,255,255,.08);border:1px solid var(--line-2);backdrop-filter:blur(8px);
