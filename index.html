@@ -461,7 +461,7 @@ img,canvas{display:block}
     target = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
   }, { passive: true });
 
-  var KEYS = [[0, 0], [4.3, 3.62], [6.0, 3.95], [7.0, 4.3], [7.6, 4.45], [8.6, 5.96], [9.8, 6.12]];
+  var KEYS = [[0, 0.5], [4.3, 3.62], [6.0, 3.95], [7.0, 4.3], [7.6, 4.45], [8.6, 5.96], [9.8, 6.12]];
   function filmTime(T) {
     for (var i = 1; i < KEYS.length; i++) {
       if (T <= KEYS[i][0]) {
@@ -515,6 +515,9 @@ img,canvas{display:block}
     var pfit = Math.min(1, (VW - 100) / pw);
     plans.style.transform = "translate(" + (fx(250, pw * pfit, 20) - pOut * 40) + "px," +
       (250 + pOut * 60 + (1 - pfit) * 120) + "px) scale(" + (pfit * (1 - pOut * .45)) + ")";
+    var pVis = easeOut(lin(T, 6.15, 6.45)) * (1 - lin(T, 7.6, 7.95));
+    plans.style.opacity = pVis;
+    plans.style.visibility = pVis < .01 ? "hidden" : "visible";
     plans.style.pointerEvents = (T > 6.4 && T < 7.4) ? "auto" : "none";
     var t0s = [6.15, 6.35, 6.75], scs = [.78, .89, 1];
     for (var i = 0; i < planCards.length; i++) {
