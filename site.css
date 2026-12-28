@@ -383,7 +383,9 @@ html[dir="rtl"] .marquee-track{animation-direction:reverse}
 @media (max-width:720px){
   body{font-size:16px}
   .wrap{width:calc(100% - 32px)}
-  .hero{padding-block-start:110px}
+  .hero{padding-block-start:104px;padding-block-end:calc(66px + env(safe-area-inset-bottom))}
+  .brand-name{font-size:.92rem}
+  .hero-strip{margin-top:22px}
   .hero-strip{grid-template-columns:1fr 1fr 1fr}
   .hero-stat{padding:16px 4px}
   .hero-stat span{font-size:.66rem}
