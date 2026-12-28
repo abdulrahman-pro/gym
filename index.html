@@ -180,7 +180,7 @@ img,canvas{display:block}
   #arrows button{width:calc(36 * var(--u));height:calc(36 * var(--u))}
   .dot{width:calc(26 * var(--u));height:calc(26 * var(--u));right:calc(16 * var(--u));bottom:calc(18 * var(--u))}
   #zone{width:300px}
-  .plan{width:150px;margin-right:-70px;padding:9px 9px 11px}
+  .plan{width:140px;margin-right:-24px;padding:9px 9px 11px}
   .plan .ph{height:96px}
   .plan h4{font-size:15px;margin:7px 0 2px}
   .plan p{font-size:10.5px;line-height:1.4;margin:6px 0 8px}
@@ -515,7 +515,7 @@ img,canvas{display:block}
 
     /* plans fan */
     var pOut = easeIn(lin(T, 7.35, 7.95));
-    var pw = tight ? 310 : 692;
+    var pw = tight ? 372 : 692;
     var pfit = Math.min(1, (VW - 100) / pw);
     var pxc = tight ? Math.round((1600 - pw) / 2) : 250;
     plans.style.transform = "translate(" + (fx(pxc, pw * pfit, 20) - pOut * 40) + "px," +
